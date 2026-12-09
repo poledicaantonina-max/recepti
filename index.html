@@ -405,7 +405,9 @@ function tog(c,i,on){const m=D()[c],r=R[i],n=r.n;m.sel=m.sel.filter(x=>x!=n);if(
 /* Spisak */
 let RS=0;const XP=new Set();
 const nf=x=>String(r1(x)).replace('.',',');
-const fq=(q,u)=>u=='g'&&q>=1000?nf(q/1000)+' kg':u=='ml'&&q>=1000?nf(q/1000)+' l':nf(q)+' '+u;
+const CAP={'zelena salata':.25,'krastavac':.5,'limun':.25,'luk':.5,'paprika':.5};R.forEach(r=>{const n=nq(r);r.i.forEach(x=>{const c=CAP[x.n];if(c&&x.u=='kom'&&x.q/n>c)x.q=+(c*n).toFixed(3)})});
+const FRC=[[0,''],[.25,'¼'],[1/3,'⅓'],[.5,'½'],[2/3,'⅔'],[.75,'¾'],[1,'']],frq=q=>{let w=Math.floor(q),r=q-w,b=FRC.reduce((p,c)=>Math.abs(c[0]-r)<Math.abs(p[0]-r)?c:p);if(b[0]==1){w++;b=FRC[0]}if(Math.abs(b[0]-r)>.06)return nf(q);return (w?w:'')+b[1]||'0'};
+const fq=(q,u)=>u=='kom'&&q%1?frq(q)+' '+u:u=='g'&&q>=1000?nf(q/1000)+' kg':u=='ml'&&q>=1000?nf(q/1000)+' l':nf(q)+' '+u;
 const GR=[['Voće i povrće',/salata|spanać|paradajz|luk|šargarepa|krompir|tikvic|paprika|kupus|kelj|celer|brokoli|karfiol|boranija|šampinjoni|banana|jabuka|limun|bobičasto|maline|bundeva|krastavac|praziluk|rukola|peršun/],['Meso i riba',/meso|pile|ćure|junet|juneć|oslić|pastrmka|tuna|piletina/],['Mleko, sir i jaja',/mleko|jogurt|sir|skyr|pavlaka|kačkavalj|jaja|kefir/],['Ostalo',/./]];
 const grp=n=>/^sok |pasirani|ulje|brašno|prašak|kečap|ajvar|senf|soja/.test(n)?3:GR.findIndex(([,re])=>re.test(n));
 const sync=()=>CFG?`<div class="mu sy">${SY.code?(SY.st=='err'?'Veza sa serverom nije uspela, sačuvano na ovom uređaju.':'Povezano kodom, telefon i laptop vide isti spisak.'):'Sačuvano samo na ovom uređaju.'} <button class=lk data-a=syncs>${SY.code?'Kod za povezivanje':'Poveži telefon i laptop'}</button></div>`:`<div class="mu sy">${SY.st=='db'?'Sačuvano na tvom nalogu, vidiš ga na svim uređajima.':SY.st=='err'?'Čuvanje na nalogu nije uspelo, sačuvano je samo na ovom uređaju.':'Sačuvano na ovom uređaju.'}</div>`;
