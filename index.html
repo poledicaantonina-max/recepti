@@ -100,6 +100,33 @@ textarea{width:100%;margin:10px 0;border:0;border-radius:18px;padding:12px 14px;
 nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(58px + env(safe-area-inset-bottom,0px));display:flex;gap:6px;background:var(--nav);border-radius:999px;padding:6px;z-index:6;box-shadow:0 10px 30px #2B211840}
 nav button{height:50px;min-width:50px;border:0;border-radius:999px;background:#3D3127;color:#fff;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 15px;transition:background .2s}
 nav button span{display:none}nav button.on{background:var(--ac);color:var(--on);padding:0 20px}nav button.on span{display:inline}
+@media (min-width:1000px){
+body{padding:32px 40px 130px 290px}
+main{max-width:1100px}
+h1{font-size:34px;margin-top:4px}
+nav{left:24px;top:24px;bottom:24px;transform:none;width:220px;flex-direction:column;align-items:stretch;gap:8px;border-radius:30px;padding:18px 14px}
+nav::before{content:"Plan ishrane";color:#fff;font-weight:800;font-size:20px;letter-spacing:-.3px;padding:6px 12px 18px}
+nav button,nav button.on{justify-content:flex-start;padding:0 16px;height:52px;width:100%;background:none}
+nav button:hover{background:#3D3127}
+nav button.on{background:var(--ac)}
+nav button span{display:inline}
+main:has(>section.card){display:grid;grid-template-columns:1fr 1fr;column-gap:18px;align-items:start}
+main:has(>section.card)>:not(section.card){grid-column:1/-1}
+main>section.card{margin:10px 0}
+.grid{grid-template-columns:repeat(4,1fr);gap:14px}
+.tile.wide{grid-column:span 2}
+.tile{min-height:220px}
+.lst{display:grid;grid-template-columns:1fr 1fr;column-gap:6px}
+.sum{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.pn{left:50%;right:auto;width:min(720px,92vw);transform:translateX(-50%);top:5vh;bottom:5vh;max-height:none;border-radius:30px;padding-bottom:18px}
+#sh2 .pn{top:7vh;bottom:7vh;width:min(680px,90vw)}
+.pn.full{top:4vh;bottom:4vh;border-radius:30px;padding-top:8px}
+.ab{left:290px;right:40px;bottom:24px;padding:0;background:none}
+.ab>div{max-width:420px;margin:0 0 0 auto}
+.pn>*{max-width:none}
+.top{margin:-4px -16px 6px;top:-16px}
+}
+
 </style>
 <nav aria-label="Glavna navigacija"><button data-a=go data-v=p aria-label="Biraj"><svg class=i viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg><span>Biraj</span></button><button data-a=go data-v=s aria-label="Spisak"><svg class=i viewBox="0 0 24 24"><path d="M3 4h2.5l2.2 11h10.6l2-8H7"/><circle cx="9.5" cy="19" r="1.4"/><circle cx="17" cy="19" r="1.4"/></svg><span>Spisak</span></button><button data-a=go data-v=r aria-label="Recepti"><svg class=i viewBox="0 0 24 24"><path d="M7 14.5a4 4 0 1 1 1.6-7.7A4.5 4.5 0 0 1 17 7a3.8 3.8 0 0 1 0 7.5V20H7z"/><path d="M7 17h10"/></svg><span>Recepti</span></button></nav>
 <script src="config.js"></script>
@@ -229,6 +256,13 @@ R.push(...[
 ['B','Banana bread (4 obroka)','d','jaja:3:kom|banana:300:g|ovsene pahuljice:150:g|crna čokolada:120:g|whey protein:100:g|prašak za pecivo:1:kom','1. Dobro ispasiraj bananu i sjedini sa jajima, ovsenim pahuljicama i praškom za pecivo.\n2. Umešaj čokoladu isečenu na kockice.\n3. Peci u kalupu sa pek papirom.\n4. Ohladi i podeli na 4 dela.\n5. Jedan obrok je četvrtina, uz 25 g whey proteina razmućenog u vodi.',4,[514,32,51,20],'t20','1767065887750-ff78b2c68560'],
 ['S','Cheesecake u šolji','','gullon keks:30:g|mleko:20:ml|ella sir:100:g|med:10:g|maline:50:g|čija seme:5:g|limunov sok:5:ml','1. Natopi keks mlekom i poređaj na dno šolje.\n2. Pomešaj Ella sir sa pola meda i rasporedi preko keksa.\n3. Za džem kuvaj maline, ostatak meda, limunov sok i čija seme oko 30 minuta na laganoj vatri, dok se ne zgusne, pa ohladi.\n4. Stavi džem na vrh i ostavi u frižideru 1–2 sata.',1,[288,16,38,8],'t21','1578775887804-699de7086ff9']
 ].map(([c,n,t,i,p,y,m,src,ph])=>{M[n]=m;return{c,n,t,p,y,ph,src:src[0]=='s'?'Slani recepti':'Slatki recepti',i:i.split('|').map(s=>{const a=s.split(':');return{n:a[0],q:+a[1],u:a[2]}})}}));
+
+R.push(...[
+['L','Potaž od bundeve','d','luk:2:kom|šargarepa:2:kom|krompir:3:kom|bundeva:1:kom|beli luk:0:kom|pavlaka za kuvanje:200:ml','1. U šerpu sipaj vodu, toliko da prekrije povrće. Stavi luk presečen na pola i šargarepu isečenu sitnije, jer se ona najsporije kuva.\n2. Dodaj 3–4 krompira, bundevu očišćenu i isečenu na sitnije kockice i malo belog luka.\n3. Kuvaj dok povrće ne omekša, pa izblendaj.\n4. Vrati u šerpu, kratko prokuvaj i začini po ukusu: so, biber, vegeta i paprika.\n5. Skloni sa ringle i umešaj pavlaku za kuvanje, 100–250 ml, zavisno od toga koliko kremasto voliš.',2,'1757489345059-31d51e241a3e'],
+['L','Rižoto sa piletinom i pečurkama','kd','luk:2:kom|šargarepa:0.5:kom|piletina:700:g|integralni pirinač:0:g|šampinjoni:0:g|soja sos:0:ml|smrznuto povrće (kesica):1:kom|kocka za supu:1:kom','1. Proprži 2 glavice luka i pola šargarepe dok luk ne postane staklast.\n2. Dodaj piletinu i kratko je proprži sa lukom. Može i manje od 700 g.\n3. Integralni pirinač operi 3 puta i dodaj u šerpu. Nalij vode tako da pirinač pliva, ubaci kocku za supu i pusti da se krčka.\n4. Kad se skoro ukrčka, dodaj iseckane pečurke i soja sos.\n5. Kad pečurke splasnu, dodaj kesicu smrznutog povrća (može bilo koje, ili bez njega).\n6. Začini biberom, vegetom i, po potrebi, solju. Soja sos je slan, pa probaj pre nego što dosoliš. Po želji dodaj malo kumina.\n7. Krčkaj na laganoj vatri dok voda ne ispari, mešaj na 5 minuta da ne zagori.',3,'1572424075298-e17403e6f3bf']
+].map(([c,n,t,i,p,y,ph])=>({c,n,t,p,y,ph,fam:1,i:i.split('|').map(s=>{const a=s.split(':');return{n:a[0],q:+a[1],u:a[2]}})})));
+PT['Potaž od bundeve']=40;PT['Rižoto sa piletinom i pečurkama']=60;
+
 {
 const $=id=>document.getElementById(id),v=$('v'),sh=$('sh'),sh2=$('sh2'),TOP=()=>!sh2.hidden?sh2:sh;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -278,7 +312,7 @@ const fzw=r=>FZ.filter(([re,,b])=>r.i.some(g=>re.test(g.n))&&!(b&&baked(r))).map
 const ALTG={'cherry paradajz':'običan paradajz (cherry zimi nema)','brokoli':'karfiol','karfiol':'brokoli','mleko':'biljno mleko','biljno mleko':'mleko','skyr':'sir','jogurt':'kefir','zelena salata':'ajsberg ili rukola'};
 const ALTR={'Proteinska salata (trening)':{'pileće belo meso':'file oslića (200 g)'}};
 const alt=(r,g)=>(ALTR[r.n]||{})[g]||ALTG[g];
-const nq=r=>r.y||+(r.n.match(/\((\d+) obroka\)/)||[0,1])[1];
+const pw=n=>{n=Math.round(n);const a=n%10,b=n%100;return a==1&&b!=11?'porcija':a>=2&&a<=4&&(b<12||b>14)?'porcije':'porcija'};const nq=r=>r.y||+(r.n.match(/\((\d+) obroka\)/)||[0,1])[1];
 const meat=r=>r.i.filter(g=>g.u=='g'&&/pile|ćure|junet|juneć|meso/.test(g.n)).reduce((a,g)=>a+g.q,0)/nq(r)>=100;
 const mkR=([c,n,t,i,p,y,ok,m])=>(m&&m.length==4&&(M[n]=m),{c,n,t,p,y,ok,own:1,i:i.split('|').filter(Boolean).map(s=>{const a=s.split(':');return{n:a[0],q:+a[1]||0,u:a[2]||'g'}})});
 const PU={g:'kg',ml:'l'};
@@ -333,7 +367,7 @@ if(c=='L'){const cv=cov(t);if(cv.length)h+=`<div class=note>Danas podgrevaš ru�
 m.sel.forEach(nm=>{const i=RX(nm),r=R[i],md=mdOf(m,r),p=por(c,r,m),k=M[r.n],w=[];
 if(lb&&md!='z'&&!meat(r))w.push('Nema mesa, a ide u lunch box.');else if(lb&&md!='z'&&!r.t.includes('k'))w.push('Nije pogodno za kutiju.');
 if(md=='z'&&fzw(r).length)w.push('Zamrzivač: '+fzw(r).join('; '));
-h+=`<div class=sel><div><a href="#" data-a=open data-v=${i}>${esc(r.n)}</a><div class=mu>${p.n} porcija · ${p.t}${k?` · ≈ ${k[0]} kcal/porc.`:''}</div>${w.map(x=>`<div class="mu w">${x}</div>`).join('')}
+h+=`<div class=sel><div><a href="#" data-a=open data-v=${i}>${esc(r.n)}</a><div class=mu>${p.n} ${pw(p.n)} · ${p.t}${k?` · ≈ ${k[0]} kcal/porc.`:''}</div>${w.map(x=>`<div class="mu w">${x}</div>`).join('')}
 ${r.t.includes('d')?`<div class="seg sm" role=group aria-label="Koliko dana">${[['1','1 dan'],['2','2 dana'],['z','Zamrzivač']].map(([q,l])=>`<button class="${md==q?'on':''}" data-a=rmode data-v="${c}|${i}|${q}" aria-pressed=${md==q}>${l}</button>`).join('')}</div>${md=='z'?`<div class=row><span>Porcija za zamrzivač</span><div class=stp><button data-a=rz data-v="${c}|${i}|-1" aria-label="manje">−</button><b>${p.n}</b><button data-a=rz data-v="${c}|${i}|1" aria-label="više">+</button></div></div>`:''}`:'<div class="mu nd">Samo za 1 dan, ne podgreva se</div>'}</div><button class=x data-a=rm data-v="${c}|${i}" aria-label="Ukloni">×</button></div>`});
 return h+`<button class=add data-a=pick data-v=${c}>${SV(PL)}${m.sel.length?'Još recepata':'Izaberi recepte'}</button></section>`}
 function plan(){const d=D(),n=Object.keys(need()).length,P=planned(),cv=cov(S.day);
@@ -378,7 +412,7 @@ ks.forEach(k=>{const[n,u]=k.split('|'),e=o[k],hv=+S.have[k]||0,b=Math.max(0,e.q-
 if(buy>0){if(pr){tot+=pr.c;if(pr.f=='m')mx++}else np++}if(!c)left++;
 const late=[...e.d].filter(x=>dd(x,today())>=3).sort(),ek=esc(k),days=[...e.d].sort(),x=XP.has(k),fr=FR.test(n);
 const tags=[];if(e.a.size)tags.push(`<span class=alt>može i: ${esc([...e.a].join(' · '))}</span>`);if(fr&&late.length&&buy>0)tags.push(`<span class=w>kvarljivo, treba tek ${late.map(dl).join(', ')}</span>`);else if(fr)tags.push('<span>kvarljivo</span>');if(e.z)tags.push('<span class=w>količina nije navedena</span>');
-const row=`<div class="it${c?' dn':''}"><input type=checkbox data-a=chk data-v="${ek}" ${c?'checked':''} aria-label="kupljeno: ${esc(n)}"><div class=ib data-a=xp data-v="${ek}" role=button tabindex=0 aria-expanded=${x}><div class=l1><b>${esc(n)}</b><span class=qt>${buy<=0?'imaš':fq(buy,u)}</span></div><div class=l2><span class=tg>${tags.join(' · ')}</span><span class=pc>${buy<=0?'':pr?(pr.f=='m'?'':'~')+din(pr.c)+' din':'bez cene'}</span></div>
+const row=`<div class="it${c?' dn':''}"><input type=checkbox data-a=chk data-v="${ek}" ${c?'checked':''} aria-label="kupljeno: ${esc(n)}"><div class=ib data-a=xp data-v="${ek}" role=button tabindex=0 aria-expanded=${x}><div class=l1><b>${esc(n)}</b><span class=qt>${e.z&&!e.q?'po potrebi':buy<=0?'imaš':fq(buy,u)}</span></div><div class=l2><span class=tg>${tags.join(' · ')}</span><span class=pc>${buy<=0?'':pr?(pr.f=='m'?'':'~')+din(pr.c)+' din':'bez cene'}</span></div>
 ${x?`<div class=xd><div class=xr>Treba ukupno <b>${fq(e.q,u)}</b>${hv>0?`, imaš ${fq(hv,u)}`:''}</div><label class=xr>Imam <input type=number inputmode=decimal min=0 step=any data-a=have data-v="${ek}" value="${S.have[k]||''}" placeholder=0> ${u}</label>${pr?`<div class=xr>${pr.f=='m'?'Cena sa Maxi sajta':'Procena'}: ${pr.p} ${pr.lb}</div>`:''}${n=='zelena salata'&&u=='kom'?'<div class=xr>Plan računa 1 kom po porciji, proveri koliko ti zaista treba.</div>':''}${fr&&late.length?'<div class="xr w">Kvarljivo: kupi bliže danu kad ti treba.</div>':''}<div class=xr>Za: ${esc([...e.r].join(', '))}${P.length>1?' ('+days.map(dl).join(', ')+')':''}</div></div>`:''}</div></div>`;
 (c?Dn:G[grp(n)]).push(row)});
 const sm=P.map(t=>{const d=S.days[t],cv=cov(t);let r=`<div class=dy><div class=dh><b>${DN[pd(t).getDay()]} ${fmt(t)}</b><button class=lk data-a=edit data-v="${t}">Izmeni</button><button class=x data-a=rmday data-v="${t}" aria-label="Ukloni ${dl(t)}">×</button></div>`;
@@ -398,17 +432,17 @@ const FC=[['Sve',''],['Doručak','B'],['Ručak','L'],['Užina','S'],['Večera','
 function rec(){v.innerHTML=`<h1>Recepti</h1><input type=search id=rq placeholder="Traži recept ili sastojak" value="${esc(F.q)}" aria-label="Pretraga recepata"><div class=chips>${FC.map(([a,b])=>`<button class="chip${F.c==b?' on':''}" data-a=f data-v="${b}">${a}</button>`).join('')}</div><button class=add data-a=addr>${SV(PL)}${SM?'Dodaj recept iz teksta ili slike':'Dodaj recept'}</button><div id=rl style="margin-top:14px"></div>`;
 $('rq').oninput=e=>{F.q=e.target.value;rl()};rl()}
 function rl(){const q=F.q.toLowerCase(),L=R.map((r,i)=>[r,i]).filter(([r])=>(!F.c||r.c==F.c||(F.c=='own'?r.own:F.c.length==1&&r.t.includes(F.c)))&&(!q||r.n.toLowerCase().includes(q)||r.i.some(g=>g.n.includes(q))));
-$('rl').innerHTML=L.length?`<div class=mu style="margin:4px 2px 10px">${L.length} recepata</div><div class=grid>`+L.map(([r,i],j)=>{const k=M[r.n];return`<button class="tile${j==0?' wide':''}" style="background:${GD[r.c]};--ink:${CO[r.c]}" data-a=open data-v=${i}>${ill(r,"ill")}${photo(r,j==0?800:420)}<span class=kc>${k?k[0]+' kcal':C[r.c]}</span><span class=gl><small>${C[r.c]}${PT[r.n]?' · '+PT[r.n]+' min':''}${r.own?' · moj':''}</small><b>${esc(r.n)}</b></span></button>`}).join('')+'</div><details class="card cred"><summary>Izvori i zasluge</summary><p class=mu>Recepti iz besplatnih knjižica „Slani recepti“ i „Slatki recepti“ autora Nikole Orozovića su prilagođeni: sastojci su preuzeti, postupak je prepričan, a kalorije i makroi su iz knjižica.</p><p class=mu>Ostali osnovni recepti su iz plana ishrane autorke Milane Delić.</p><p class=mu>Fotografije su sa Unsplash-a (unsplash.com), pod Unsplash licencom, i služe kao ilustracija jela.</p></details>':'<div class=em>Nema recepata za ovu pretragu.</div>'}
+$('rl').innerHTML=L.length?`<div class=mu style="margin:4px 2px 10px">${L.length} recepata</div><div class=grid>`+L.map(([r,i],j)=>{const k=M[r.n];return`<button class="tile${j==0?' wide':''}" style="background:${GD[r.c]};--ink:${CO[r.c]}" data-a=open data-v=${i}>${ill(r,"ill")}${photo(r,j==0?800:420)}<span class=kc>${k?k[0]+' kcal':C[r.c]}</span><span class=gl><small>${C[r.c]}${PT[r.n]?' · '+PT[r.n]+' min':''}${r.own?' · moj':''}</small><b>${esc(r.n)}</b></span></button>`}).join('')+'</div><details class="card cred"><summary>Izvori i zasluge</summary><p class=mu>Recepti iz besplatnih knjižica „Slani recepti“ i „Slatki recepti“ autora Nikole Orozovića su prilagođeni: sastojci su preuzeti, postupak je prepričan, a kalorije i makroi su iz knjižica.</p><p class=mu>Većina ostalih osnovnih recepata je iz plana ishrane autorke Milane Delić; nekoliko su porodični recepti.</p><p class=mu>Fotografije su sa Unsplash-a (unsplash.com), pod Unsplash licencom, i služe kao ilustracija jela.</p></details>':'<div class=em>Nema recepata za ovu pretragu.</div>'}
 function steps(p){const L=String(p||'').split('\n').map(s=>s.trim()).filter(Boolean),st=[],pre=[],post=[];L.forEach(l=>{const m=l.match(/^\d+\.\s*(.*)$/);if(m)st.push(m[1]);else(st.length?post:pre).push(l)});
 if(!st.length)return`<p class=rp>${esc(pre.join('\n'))}</p>`;return(pre.length?`<div class=note>${esc(pre.join(' '))}</div>`:'')+`<ol class=stp2>${st.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>`+(post.length?`<div class=note>${esc(post.join(' '))}</div>`:'')}
 function openR(i,pop){OR=i;const T=pop?sh2:sh;const r=R[i],n=PV[i]||defN(i),f=n/nq(r),k=M[r.n],m=D()[r.c],inPlan=m.sel.includes(r.n);
 T.innerHTML=`<div class=bk data-a=close></div><div class="pn${pop?'':' full'}" role=dialog aria-label="${esc(r.n)}"><div class=top><button class=back data-a=close aria-label="Nazad"><span class=ci>${SV(AR)}</span>${pop?'Nazad na listu':'Recept'}</button></div>
 <div class=hero style="background:${GD[r.c]};--ink:${CO[r.c]}">${ill(r,"ill")}${photo(r,900)}<span class=kc>${PT[r.n]?'~'+PT[r.n]+' min':C[r.c]}</span><span class=gl><small>${C[r.c]}</small><b>${esc(r.n)}</b></span></div><div>${bdg(r).replace('class=b','class="b" style="margin-left:0"')}</div>
 ${k?`<h3>${isKm(r)?'Po komadu':'Po porciji'}</h3><div class=mac><div><b>${k[0]}</b><span>kcal</span></div><div><b>${k[1]} g</b><span>proteini</span></div><div><b>${k[2]} g</b><span>UH</span></div><div><b>${k[3]} g</b><span>masti</span></div></div>`:'<div class="note">Kalorije nisu izračunate za ovaj recept.</div>'}
-<h3>Sastojci</h3><div class=row><span>Za <b>${n}</b> ${isKm(r)?'komada':n==1?'porciju':'porcija'}</span><div class=stp><button data-a=pv data-v="${i}|-1" aria-label="manje porcija">−</button><button data-a=pv data-v="${i}|1" aria-label="više porcija">+</button></div></div>
+<h3>Sastojci</h3><div class=row><span>Za <b>${n}</b> ${isKm(r)?'komada':n==1?'porciju':pw(n)}</span><div class=stp><button data-a=pv data-v="${i}|-1" aria-label="manje porcija">−</button><button data-a=pv data-v="${i}|1" aria-label="više porcija">+</button></div></div>
 <ul class=ing>${r.i.map(g=>{const a=alt(r,g.n);return`<li><span>${esc(g.n)}${a?`<small class=alt>može i: ${esc(a)}</small>`:''}</span><b>${g.q?fq(g.q*f,g.u):'—'}</b></li>`}).join('')}</ul>
 <h3>Priprema</h3>${steps(r.p)}
-${r.own?`<div class=src>Tvoj recept${r.ok?'':'. Proveri sastojke i količine, pa sačuvaj.'}</div>`:r.src?`<div class=src>Izvor: besplatna knjižica „${r.src}“, Nikola Orozović (recept prilagođen). Fotografija: Unsplash, ilustrativna.</div>`:`<div class=src>Izvor: plan ishrane, Milana Delić. Fotografija: Unsplash, ilustrativna.</div>`}
+${r.own?`<div class=src>Tvoj recept${r.ok?'':'. Proveri sastojke i količine, pa sačuvaj.'}</div>`:r.src?`<div class=src>Izvor: besplatna knjižica „${r.src}“, Nikola Orozović (recept prilagođen). Fotografija: Unsplash, ilustrativna.</div>`:r.fam?`<div class=src>Količine bez broja su po ukusu ili odokativno. Fotografija: Unsplash, ilustrativna.</div>`:`<div class=src>Izvor: plan ishrane, Milana Delić. Fotografija: Unsplash, ilustrativna.</div>`}
 <div class=acts>${pop?`<button class=big data-a=ptog data-v=${i}>${inPlan?'Ukloni iz izbora':'Izaberi ovaj recept'}</button><button class=gh data-a=close>Nazad na listu</button>`:`<button class=big data-a=addp data-v=${i}>${inPlan?'✓ U planu za '+dl(S.day):'Dodaj u plan za '+dl(S.day)}</button>${SM?`<button class=gh data-a=ask data-v=${i}>Pitaj o receptu</button>`:''}${r.own?`<button class=gh data-a=edr data-v=${i}>Izmeni recept</button><button class=lk data-a=del data-v=${i}>Obriši recept</button>`:''}`}</div></div>`;T.hidden=false}
 
 /* izmena sopstvenog recepta */
@@ -521,7 +555,6 @@ merge(val&&val.s?JSON.parse(val.s):null);render()}catch(e){SY.st=CDOC?'err':'loc
 if(CFG&&SY.code)pull().then(render);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState=='visible'&&CFG&&SY.code)pull()});
 }
-
 </script>
 <script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
 </body></html>
